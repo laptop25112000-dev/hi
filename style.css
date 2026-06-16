@@ -1,0 +1,560 @@
+:root {
+  --cream: #fff7ef;
+  --ink: #2c1d2f;
+  --pink: #ffc1dc;
+  --pink-deep: #ff89bb;
+  --lavender: #2f2054;
+  --fur-dark: #6e402e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+  width: 100%;
+  overscroll-behavior: none;
+  touch-action: manipulation;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  background: #020207;
+  color: var(--cream);
+  font-family: "Nunito", ui-rounded, system-ui, sans-serif;
+}
+
+button {
+  font: inherit;
+}
+
+.scene {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #020207;
+}
+
+.intro {
+  position: relative;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  gap: 28px;
+  padding: 28px;
+  transition: opacity 0.6s ease, transform 0.6s ease, visibility 0.6s;
+}
+
+.intro.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-18px);
+  pointer-events: none;
+}
+
+.envelope {
+  position: relative;
+  width: min(78vw, 360px);
+  aspect-ratio: 1.36;
+  filter: drop-shadow(0 28px 42px rgba(0, 0, 0, 0.42));
+}
+
+.letter {
+  position: absolute;
+  left: 9%;
+  right: 9%;
+  top: 6%;
+  height: 62%;
+  display: grid;
+  place-items: start center;
+  padding-top: 28px;
+  border-radius: 18px 18px 8px 8px;
+  background: linear-gradient(180deg, #fffaf4, #ffe9f3);
+  color: #9e4d70;
+  font-family: "Baloo 2", ui-rounded, system-ui, sans-serif;
+  font-size: clamp(1.55rem, 5vw, 2rem);
+  font-weight: 800;
+}
+
+.flap,
+.front {
+  position: absolute;
+  inset: 0;
+  border-radius: 24px;
+}
+
+.flap {
+  clip-path: polygon(0 0, 100% 0, 50% 58%);
+  background: linear-gradient(180deg, #ffe0eb, #ffa8c9);
+}
+
+.front {
+  top: 38%;
+  background:
+    linear-gradient(145deg, transparent 49%, #ff9fc4 50%),
+    linear-gradient(215deg, transparent 49%, #ffb8d3 50%),
+    linear-gradient(0deg, #ffc6dc, #ffd6e6);
+  border-radius: 0 0 24px 24px;
+}
+
+.seal {
+  position: absolute;
+  left: 50%;
+  top: 60%;
+  width: 58px;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 38% 32%, rgba(255,255,255,.68), transparent 22%),
+    linear-gradient(135deg, #ff7eae, #d95092);
+  box-shadow: 0 8px 20px rgba(125, 46, 92, 0.28);
+}
+
+.seal::before,
+.seal::after {
+  content: "";
+  position: absolute;
+  background: #fff2f8;
+  border-radius: 999px;
+}
+
+.seal::before {
+  width: 26px;
+  height: 4px;
+  left: 16px;
+  top: 27px;
+}
+
+.seal::after {
+  width: 4px;
+  height: 26px;
+  left: 27px;
+  top: 16px;
+}
+
+.open-button {
+  border: 0;
+  border-radius: 999px;
+  min-width: 228px;
+  padding: 16px 28px;
+  cursor: pointer;
+  color: #4b2950;
+  background: linear-gradient(135deg, #fff0f7, #ff9cc5);
+  font-family: "Baloo 2", ui-rounded, system-ui, sans-serif;
+  font-size: 1.25rem;
+  font-weight: 800;
+  box-shadow: 0 18px 42px rgba(255, 131, 184, 0.3), inset 0 1px 0 rgba(255,255,255,.72);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.open-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 22px 48px rgba(255, 131, 184, 0.38), inset 0 1px 0 rgba(255,255,255,.82);
+}
+
+.film {
+  position: absolute;
+  inset: 0;
+  min-height: 100svh;
+  min-height: 100dvh;
+  visibility: hidden;
+  opacity: 0;
+}
+
+.scene.is-open .film {
+  visibility: visible;
+  opacity: 1;
+}
+
+.blackout {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  background: #020207;
+  pointer-events: none;
+}
+
+.world {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  transform-origin: 50% 67%;
+}
+
+.environment {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.cloud {
+  fill: rgba(242, 231, 255, 0.36);
+  filter: blur(.2px);
+}
+
+.star-layer circle,
+.firefly-layer circle {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.firefly-core {
+  fill: #fff4a8;
+  opacity: 0.95;
+}
+
+.firefly-halo {
+  fill: rgba(255, 232, 125, 0.35);
+}
+
+.grass-blade {
+  fill: none;
+  stroke: #8ad47c;
+  stroke-width: 9;
+  stroke-linecap: round;
+  transform-box: fill-box;
+  transform-origin: bottom center;
+}
+
+.petal-shape {
+  fill: url(#petalGradient);
+}
+
+.petal-layer path {
+  fill: #ffb8d4;
+  opacity: .9;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.heart-layer path {
+  fill: #ff8fbd;
+  filter: drop-shadow(0 0 10px rgba(255, 143, 189, .45));
+}
+
+.speech-bubble {
+  position: absolute;
+  left: 50%;
+  top: 19%;
+  z-index: 8;
+  display: grid;
+  gap: 2px;
+  min-width: 230px;
+  padding: 18px 24px 20px;
+  border: 4px solid rgba(255,255,255,.9);
+  border-radius: 30px;
+  background: rgba(255, 246, 252, .96);
+  color: var(--ink);
+  font-family: "Baloo 2", ui-rounded, system-ui, sans-serif;
+  font-size: clamp(1.35rem, 3vw, 2rem);
+  font-weight: 800;
+  line-height: 1;
+  text-align: center;
+  opacity: 0;
+  transform: translate(-50%, 20px) scale(.82);
+  box-shadow: 0 24px 48px rgba(17, 9, 32, .32), 0 0 28px rgba(255, 183, 220, .32);
+}
+
+.speech-bubble::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -18px;
+  width: 30px;
+  height: 30px;
+  background: inherit;
+  border-right: inherit;
+  border-bottom: inherit;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.banner-wrap {
+  position: absolute;
+  left: 50%;
+  top: 43%;
+  z-index: 7;
+  width: min(86vw, 760px);
+  min-height: 250px;
+  transform: translate(-50%, 36px);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.banner-fabric {
+  position: absolute;
+  inset: 18px 36px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 5px solid rgba(255,255,255,.92);
+  border-radius: 34px;
+  background:
+    radial-gradient(circle at 15% 18%, rgba(255,255,255,.78), transparent 18%),
+    linear-gradient(135deg, rgba(255, 246, 251, .98), rgba(255, 196, 221, .98) 50%, rgba(255, 141, 190, .98));
+  box-shadow:
+    0 0 48px rgba(255, 177, 218, .5),
+    0 26px 70px rgba(9, 5, 24, .42),
+    inset 0 -16px 32px rgba(190, 70, 132, .16);
+  transform: scaleX(.04);
+  transform-origin: center;
+}
+
+.banner-fabric::before {
+  content: "";
+  position: absolute;
+  inset: 18px;
+  border: 2px dashed rgba(139, 69, 118, .34);
+  border-radius: 24px;
+}
+
+.banner-highlight {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 10%, rgba(255,255,255,.46) 32%, transparent 54%);
+  opacity: .8;
+  transform: translateX(-120%);
+}
+
+.banner-rod {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  width: 18px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ffe3ef, #ff91c0);
+  box-shadow: 0 0 22px rgba(255, 152, 199, .55);
+  opacity: 0;
+}
+
+.rod-left {
+  left: 21px;
+}
+
+.rod-right {
+  right: 21px;
+}
+
+.banner-text {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 160px;
+  color: #fffafd;
+  font-family: "Baloo 2", ui-rounded, system-ui, sans-serif;
+  font-weight: 800;
+  font-size: clamp(3rem, 9vw, 7.2rem);
+  line-height: .88;
+  letter-spacing: 0;
+  text-align: center;
+  text-shadow:
+    0 3px 0 rgba(142, 56, 114, .38),
+    0 0 13px rgba(255,255,255,.98),
+    0 0 30px rgba(255, 71, 154, .8);
+  white-space: pre-line;
+}
+
+.smile-line {
+  position: absolute;
+  left: 50%;
+  top: 30%;
+  z-index: 8;
+  width: min(92vw, 780px);
+  margin: 0;
+  color: #fff4fa;
+  font-size: clamp(1.18rem, 3vw, 2rem);
+  font-weight: 800;
+  text-align: center;
+  text-shadow: 0 0 16px rgba(255, 190, 223, .8);
+  opacity: 0;
+  transform: translate(-50%, 14px);
+}
+
+.teddy {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(78px, 11vh, 112px);
+  z-index: 6;
+  width: clamp(220px, 27vw, 340px);
+  max-height: 58vh;
+  overflow: visible;
+  transform: translateX(-145vw);
+}
+
+.teddy path,
+.teddy circle,
+.teddy ellipse {
+  vector-effect: non-scaling-stroke;
+}
+
+.teddy-shadow {
+  fill: rgba(8, 4, 18, .28);
+}
+
+.tail circle,
+.leg path,
+.leg ellipse,
+.arm path,
+.arm ellipse,
+.body,
+.outer-ear,
+.head {
+  fill: url(#teddyFur);
+  stroke: var(--fur-dark);
+  stroke-width: 7;
+  stroke-linejoin: round;
+}
+
+.inner-ear,
+.belly,
+.snout ellipse {
+  fill: url(#teddyLight);
+  stroke: var(--fur-dark);
+  stroke-width: 5.5;
+}
+
+.eye ellipse {
+  fill: #1f1518;
+}
+
+.eye circle {
+  fill: #fff8f8;
+}
+
+.blush {
+  fill: rgba(255, 145, 186, .72);
+  opacity: 0;
+}
+
+.nose {
+  fill: #241616;
+}
+
+.mouth {
+  fill: none;
+  stroke: #241616;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+.notice-sparkle {
+  opacity: 0;
+  fill: #fff5b6;
+  filter: drop-shadow(0 0 10px rgba(255, 245, 182, .85));
+}
+
+.teddy-rig,
+.head-group,
+.arm,
+.leg,
+.tail,
+.eye,
+.ear {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.arm-left {
+  transform-origin: 76% 14%;
+}
+
+.arm-right {
+  transform-origin: 24% 14%;
+}
+
+.leg-left,
+.leg-right {
+  transform-origin: 50% 8%;
+}
+
+.sound-button {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 30;
+  width: 48px;
+  aspect-ratio: 1;
+  border: 1px solid rgba(255,255,255,.34);
+  border-radius: 50%;
+  background: rgba(255, 236, 247, .16);
+  color: #fff8fb;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+}
+
+.sound-button.is-muted {
+  opacity: .58;
+}
+
+.sound-icon {
+  font-size: 1.45rem;
+}
+
+.gsap-missing {
+  position: fixed;
+  inset: auto 20px 20px;
+  z-index: 50;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: rgba(255, 246, 252, .94);
+  color: #3a2440;
+  font-weight: 800;
+  text-align: center;
+}
+
+@media (max-width: 760px) {
+  .speech-bubble {
+    top: 14%;
+    min-width: 200px;
+  }
+
+  .banner-wrap {
+    top: 40%;
+    width: min(94vw, 520px);
+    min-height: 210px;
+  }
+
+  .banner-fabric {
+    inset: 16px 28px;
+    border-radius: 28px;
+  }
+
+  .banner-text {
+    min-height: 136px;
+    font-size: clamp(2.55rem, 13vw, 4.8rem);
+  }
+
+  .smile-line {
+    top: 25%;
+    font-size: 1.16rem;
+  }
+
+  .teddy {
+    width: min(64vw, 270px);
+    bottom: clamp(74px, 10vh, 96px);
+  }
+}
+
+@media (max-width: 430px) {
+  .banner-wrap {
+    top: 39%;
+  }
+
+  .banner-text {
+    font-size: clamp(2.2rem, 12vw, 3.6rem);
+  }
+
+  .teddy {
+    width: min(68vw, 245px);
+  }
+}

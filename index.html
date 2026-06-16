@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HI MAITREYEE</title>
+  <meta name="description" content="A cinematic teddy greeting for Maitreyee.">
+  <meta name="theme-color" content="#130d27">
+  <meta name="color-scheme" content="dark">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="HI MAITREYEE">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="HI MAITREYEE">
+  <meta property="og:description" content="Open this tiny teddy short made to make you smile.">
+  <meta property="og:site_name" content="Maitreyee Greeting">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="HI MAITREYEE">
+  <meta name="twitter:description" content="Open this tiny teddy short made to make you smile.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="scene" aria-label="A cinematic teddy greeting animation for Maitreyee">
+    <section class="intro" aria-label="Open greeting">
+      <div class="envelope" aria-hidden="true">
+        <div class="letter">For Maitreyee</div>
+        <div class="flap"></div>
+        <div class="front"></div>
+        <div class="seal"></div>
+      </div>
+      <button class="open-button" type="button">Open Greeting 💌</button>
+    </section>
+
+    <section class="film" aria-live="polite">
+      <div class="blackout"></div>
+
+      <div class="world">
+        <svg class="environment" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <radialGradient id="moonGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#fff8d8"/>
+              <stop offset="60%" stop-color="#f7df9c"/>
+              <stop offset="100%" stop-color="#d9b96d"/>
+            </radialGradient>
+            <linearGradient id="skyGradient" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#130d27"/>
+              <stop offset="54%" stop-color="#302052"/>
+              <stop offset="100%" stop-color="#72578e"/>
+            </linearGradient>
+            <linearGradient id="hillGradient" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#79b873"/>
+              <stop offset="100%" stop-color="#346842"/>
+            </linearGradient>
+            <radialGradient id="portalGradient" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#fff3fb" stop-opacity="0.94"/>
+              <stop offset="48%" stop-color="#d7a7ff" stop-opacity="0.52"/>
+              <stop offset="100%" stop-color="#8d58ff" stop-opacity="0"/>
+            </radialGradient>
+            <filter id="bloom" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="8" result="blur"/>
+              <feMerge>
+                <feMergeNode in="blur"/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
+            <filter id="softDrop" x="-30%" y="-30%" width="160%" height="180%">
+              <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#130b25" flood-opacity="0.35"/>
+            </filter>
+          </defs>
+
+          <rect class="sky-bg" width="1440" height="900" fill="url(#skyGradient)"/>
+          <g class="clouds" opacity="0.62">
+            <path class="cloud cloud-a" d="M154 182 C206 133 272 153 294 191 C342 176 391 204 395 244 C316 252 221 255 130 247 C100 226 116 190 154 182 Z"/>
+            <path class="cloud cloud-b" d="M987 128 C1036 86 1102 103 1124 143 C1173 128 1223 154 1228 196 C1148 205 1046 208 951 198 C921 177 946 139 987 128 Z"/>
+            <path class="cloud cloud-c" d="M595 246 C638 210 690 220 710 254 C747 244 785 266 790 300 C728 307 644 309 571 300 C548 281 561 253 595 246 Z"/>
+          </g>
+
+          <g class="moon-group" filter="url(#bloom)" opacity="0">
+            <circle cx="1125" cy="168" r="70" fill="url(#moonGlow)"/>
+            <circle cx="1098" cy="143" r="14" fill="#fff6df" opacity="0.8"/>
+            <circle cx="1156" cy="190" r="10" fill="#cda76c" opacity="0.28"/>
+          </g>
+
+          <g class="star-layer" opacity="0"></g>
+          <g class="firefly-layer" filter="url(#bloom)" opacity="0"></g>
+
+          <g class="mist" opacity="0">
+            <path d="M-40 610 C190 570 321 637 534 598 C761 556 954 620 1183 583 C1322 560 1465 588 1515 619 L1515 720 L-40 720 Z" fill="#fff1fb" opacity="0.13"/>
+            <path d="M-40 690 C213 646 382 718 594 675 C815 632 1000 704 1236 668 C1366 648 1461 671 1515 694 L1515 790 L-40 790 Z" fill="#e9dbff" opacity="0.11"/>
+          </g>
+
+          <g class="sakura-tree tree-left" opacity="0.98">
+            <path d="M134 728 C172 645 163 537 208 459 C224 516 217 628 247 725 Z" fill="#5d3b37"/>
+            <path d="M190 511 C154 457 132 423 88 393" stroke="#5d3b37" stroke-width="18" stroke-linecap="round" fill="none"/>
+            <path d="M202 532 C253 476 288 442 342 420" stroke="#5d3b37" stroke-width="15" stroke-linecap="round" fill="none"/>
+            <g fill="#ffb6d3" opacity="0.92">
+              <circle cx="91" cy="370" r="52"/><circle cx="153" cy="338" r="63"/><circle cx="229" cy="372" r="58"/>
+              <circle cx="292" cy="398" r="53"/><circle cx="197" cy="430" r="70"/><circle cx="110" cy="428" r="54"/>
+            </g>
+          </g>
+          <g class="sakura-tree tree-right" opacity="0.92">
+            <path d="M1292 734 C1254 645 1268 540 1221 464 C1203 520 1216 632 1182 730 Z" fill="#563634"/>
+            <path d="M1235 523 C1277 468 1324 430 1375 402" stroke="#563634" stroke-width="16" stroke-linecap="round" fill="none"/>
+            <path d="M1214 548 C1172 493 1132 462 1077 438" stroke="#563634" stroke-width="14" stroke-linecap="round" fill="none"/>
+            <g fill="#ffc0da" opacity="0.9">
+              <circle cx="1362" cy="382" r="55"/><circle cx="1300" cy="350" r="66"/><circle cx="1226" cy="392" r="61"/>
+              <circle cx="1138" cy="430" r="56"/><circle cx="1244" cy="452" r="68"/><circle cx="1342" cy="444" r="54"/>
+            </g>
+          </g>
+
+          <g class="bushes" opacity="0.98">
+            <path d="M10 725 C42 660 110 666 132 718 C176 650 260 676 260 744 Z" fill="#386e4a"/>
+            <path d="M1188 735 C1222 654 1305 676 1324 725 C1360 668 1424 678 1450 746 Z" fill="#3d7950"/>
+          </g>
+
+          <path class="hill" d="M-60 754 C210 644 490 641 728 708 C975 777 1167 664 1500 726 L1500 930 L-60 930 Z" fill="url(#hillGradient)"/>
+
+          <g class="grass-layer">
+            <path class="grass-blade" d="M232 748 C226 719 229 690 246 666 C244 705 254 725 249 755" />
+            <path class="grass-blade" d="M305 742 C301 710 314 684 337 666 C322 704 326 727 320 754" />
+            <path class="grass-blade" d="M1058 748 C1064 715 1057 690 1039 664 C1041 702 1032 728 1037 758" />
+            <path class="grass-blade" d="M1136 745 C1145 714 1162 693 1188 679 C1168 708 1163 733 1158 758" />
+            <path class="grass-blade grass-step-left" d="M612 750 C606 720 616 696 638 680 C626 716 632 735 627 756"/>
+            <path class="grass-blade grass-step-right" d="M771 752 C782 724 780 699 764 674 C766 711 756 734 760 759"/>
+          </g>
+
+          <g class="flowers">
+            <g transform="translate(420 758)"><circle r="5" fill="#ffe487"/><circle cx="-8" r="4" fill="#fff4ae"/><circle cx="8" r="4" fill="#fff4ae"/><circle cy="-8" r="4" fill="#fff4ae"/><circle cy="8" r="4" fill="#fff4ae"/></g>
+            <g transform="translate(982 772)"><circle r="5" fill="#ffe487"/><circle cx="-8" r="4" fill="#ffd7e8"/><circle cx="8" r="4" fill="#ffd7e8"/><circle cy="-8" r="4" fill="#ffd7e8"/><circle cy="8" r="4" fill="#ffd7e8"/></g>
+            <g transform="translate(177 762)"><circle r="5" fill="#ffe487"/><circle cx="-8" r="4" fill="#e5d8ff"/><circle cx="8" r="4" fill="#e5d8ff"/><circle cy="-8" r="4" fill="#e5d8ff"/><circle cy="8" r="4" fill="#e5d8ff"/></g>
+          </g>
+
+          <g class="mushrooms" filter="url(#softDrop)">
+            <g transform="translate(318 735)">
+              <path d="M0 30 C5 12 22 12 27 30 Z" fill="#f9dfc7"/>
+              <path d="M-21 16 C-10 -14 36 -16 49 16 C36 28 -7 29 -21 16 Z" fill="#ff8fb5"/>
+              <circle cx="0" cy="10" r="5" fill="#ffeaf2"/><circle cx="28" cy="8" r="4" fill="#ffeaf2"/>
+            </g>
+            <g transform="translate(1112 750) scale(.85)">
+              <path d="M0 30 C5 12 22 12 27 30 Z" fill="#f9dfc7"/>
+              <path d="M-21 16 C-10 -14 36 -16 49 16 C36 28 -7 29 -21 16 Z" fill="#ff9fc3"/>
+              <circle cx="0" cy="10" r="5" fill="#ffeaf2"/><circle cx="28" cy="8" r="4" fill="#ffeaf2"/>
+            </g>
+          </g>
+
+          <g class="portal" opacity="0" transform="translate(200 640)">
+            <ellipse class="portal-outer" cx="0" cy="0" rx="70" ry="142" fill="url(#portalGradient)" filter="url(#bloom)"/>
+            <ellipse class="portal-ring" cx="0" cy="0" rx="56" ry="126" fill="none" stroke="#ffdff6" stroke-width="6"/>
+          </g>
+
+          <g class="petal-layer"></g>
+          <g class="heart-layer" opacity="0"></g>
+        </svg>
+
+        <div class="speech-bubble" aria-hidden="true">
+          <span>Oh!</span>
+          <span>You're here!</span>
+        </div>
+
+        <div class="banner-wrap" aria-label="Greeting banner">
+          <div class="banner-rod rod-left"></div>
+          <div class="banner-rod rod-right"></div>
+          <div class="banner-fabric">
+            <div class="banner-highlight"></div>
+            <div class="banner-text" aria-label="HI MAITREYEE"></div>
+          </div>
+        </div>
+
+        <p class="smile-line">Just wanted to make you smile ✨</p>
+
+        <svg class="teddy" viewBox="0 0 360 430" aria-label="Animated teddy bear">
+          <defs>
+            <radialGradient id="teddyFur" cx="34%" cy="18%" r="88%">
+              <stop offset="0%" stop-color="#d99c6e"/>
+              <stop offset="58%" stop-color="#b8734d"/>
+              <stop offset="100%" stop-color="#875039"/>
+            </radialGradient>
+            <linearGradient id="teddyLight" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ffd3b2"/>
+              <stop offset="100%" stop-color="#e8aa83"/>
+            </linearGradient>
+            <filter id="teddyShadow" x="-30%" y="-30%" width="160%" height="180%">
+              <feDropShadow dx="0" dy="16" stdDeviation="13" flood-color="#150b25" flood-opacity="0.34"/>
+            </filter>
+          </defs>
+          <ellipse class="teddy-shadow" cx="180" cy="404" rx="105" ry="20"/>
+          <g class="teddy-rig" filter="url(#teddyShadow)">
+            <g class="tail"><circle cx="276" cy="256" r="26"/></g>
+            <g class="leg leg-left"><path d="M119 279 C95 309 93 365 116 386 C140 408 174 383 166 346 C161 318 149 294 119 279 Z"/><ellipse cx="128" cy="372" rx="34" ry="23"/></g>
+            <g class="leg leg-right"><path d="M237 279 C263 309 265 365 242 386 C218 408 184 383 192 346 C197 318 207 294 237 279 Z"/><ellipse cx="231" cy="372" rx="34" ry="23"/></g>
+            <path class="body" d="M89 183 C91 126 129 96 180 96 C231 96 269 126 271 183 C274 279 239 337 180 337 C121 337 86 279 89 183 Z"/>
+            <ellipse class="belly" cx="180" cy="247" rx="68" ry="78"/>
+            <g class="arm arm-left"><path d="M99 193 C56 214 45 267 68 288 C92 310 124 270 129 222 Z"/><ellipse cx="70" cy="282" rx="25" ry="22"/></g>
+            <g class="arm arm-right"><path d="M261 193 C304 214 315 267 292 288 C268 310 236 270 231 222 Z"/><ellipse cx="290" cy="282" rx="25" ry="22"/></g>
+            <g class="head-group">
+              <circle class="ear outer-ear" cx="109" cy="84" r="43"/>
+              <circle class="ear inner-ear" cx="109" cy="84" r="24"/>
+              <circle class="ear outer-ear" cx="251" cy="84" r="43"/>
+              <circle class="ear inner-ear" cx="251" cy="84" r="24"/>
+              <path class="head" d="M75 130 C75 63 123 28 180 28 C237 28 285 63 285 130 C285 197 241 237 180 237 C119 237 75 197 75 130 Z"/>
+              <ellipse class="blush blush-left" cx="118" cy="158" rx="19" ry="11"/>
+              <ellipse class="blush blush-right" cx="242" cy="158" rx="19" ry="11"/>
+              <g class="eye eye-left"><ellipse cx="144" cy="124" rx="15" ry="19"/><circle cx="149" cy="117" r="4.5"/></g>
+              <g class="eye eye-right"><ellipse cx="216" cy="124" rx="15" ry="19"/><circle cx="221" cy="117" r="4.5"/></g>
+              <g class="snout"><ellipse cx="180" cy="158" rx="40" ry="31"/><path class="nose" d="M166 146 C173 137 187 137 194 146 C192 156 168 156 166 146 Z"/><path class="mouth" d="M165 169 C173 183 187 183 195 169"/></g>
+              <g class="notice-sparkle"><path d="M264 93 L271 111 L289 118 L271 125 L264 143 L257 125 L239 118 L257 111 Z"/></g>
+            </g>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <button class="sound-button" type="button" aria-label="Mute or unmute sound" hidden>
+      <span class="sound-icon">♪</span>
+    </button>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
